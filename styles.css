@@ -565,3 +565,150 @@ html[data-theme="dark"] .primary-btn {
 .nav-search {
   flex-shrink: 0;
 }
+
+/* ==========================================
+   POWER & CHILL — HOMEPAGE LAYOUT REFINEMENT
+   ========================================== */
+
+/* 1. CONSISTENT PAGE WIDTH AND SIDE MARGINS */
+
+.site-header .shell,
+.home-main > .shell,
+.site-footer .shell {
+  width: min(1320px, calc(100% - 64px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 2. ADVERTISING SPACE ABOVE THE HEADER */
+
+.site-header {
+  padding-top: 16px;
+}
+
+.site-header::before {
+  content: "Reach the people powering the data centre industry.\A Interested in advertising? Get in touch with Power & Chill.";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(1320px, calc(100% - 64px));
+  height: 100px;
+  margin: 0 auto 20px;
+  border: 1px dashed rgba(100, 125, 155, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--muted);
+  opacity: 0.55;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* 3. HEADER ALIGNMENT */
+
+.site-header .header-inner {
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+
+.site-header .nav-glass {
+  flex: 0 1 auto;
+  gap: 20px;
+}
+
+.site-header .desktop-nav {
+  gap: 22px;
+}
+
+/* 4. HERO — CLOSER, MORE BALANCED COLUMNS */
+
+.hero-editorial {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: 18px;
+  margin-top: 36px;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-lead {
+  padding-right: 18px;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+}
+
+.hero-lead h1 {
+  max-width: 100%;
+}
+
+.hero-side-stories {
+  padding-left: 0;
+  min-width: 0;
+}
+
+.hero-side-story {
+  padding: 16px 0;
+}
+
+/* 5. STORY BUTTON — NATURAL WIDTH */
+
+.hero-lead .primary-btn {
+  display: inline-flex;
+  width: auto !important;
+  max-width: max-content !important;
+  flex: 0 0 auto !important;
+  align-self: flex-start;
+}
+
+/* 6. CATEGORY FILTER SPACING */
+
+.discovery {
+  padding: 0 0 12px;
+  margin: 0;
+}
+
+.filter-row {
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
+/* 7. MOBILE ADJUSTMENTS */
+
+@media (max-width: 700px) {
+  .site-header .shell,
+  .home-main > .shell,
+  .site-footer .shell {
+    width: calc(100% - 32px);
+  }
+
+  .site-header::before {
+    width: calc(100% - 32px);
+    height: 76px;
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  .site-header .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .hero-editorial {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+    row-gap: 18px;
+  }
+
+  .hero-lead {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-right: 0;
+    padding-bottom: 22px;
+  }
+
+  .hero-side-stories {
+    padding-left: 0;
+  }
+}
