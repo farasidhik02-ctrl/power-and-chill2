@@ -264,3 +264,109 @@ html[data-theme="dark"] .chip.active {
   }
 }
 
+
+/* =====================================
+   POWER & CHILL — FINAL RED ACCENT FIX
+   ===================================== */
+
+:root {
+  --blue: #A4272C;
+  --glow: #C94C53;
+  --line: rgba(164, 39, 44, 0.20);
+  --shadow: 0 16px 45px rgba(164, 39, 44, 0.09);
+}
+
+/* LOGO GLOBE */
+.logo-globe {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #E9A0A2,
+    #A4272C 50%,
+    #781C21
+  );
+  box-shadow: 0 0 14px rgba(164,39,44,.3);
+}
+
+/* SUBSCRIBE BUTTON */
+.subscribe-btn {
+  background: linear-gradient(180deg, #B7353B, #8F2026);
+  box-shadow: 0 7px 20px rgba(164,39,44,.22);
+}
+
+/* MAIN HERO BUTTON */
+.primary-btn {
+  background: linear-gradient(180deg, #B7353B, #8F2026);
+  box-shadow: 0 7px 20px rgba(164,39,44,.22);
+}
+
+.primary-btn b {
+  color: #A4272C;
+}
+
+/* CATEGORY BUTTONS */
+.chip {
+  color: #A4272C;
+  background: rgba(164,39,44,.055);
+  border-color: rgba(164,39,44,.35);
+}
+
+.chip:hover {
+  background: rgba(164,39,44,.12);
+  border-color: #A4272C;
+}
+
+.chip.active {
+  color: #fff;
+  background: linear-gradient(180deg, #B7353B, #8F2026);
+  border-color: transparent;
+}
+
+/* TOP STORY */
+.top-story {
+  color: #A4272C;
+  border-color: #A4272C;
+  box-shadow: 0 0 15px rgba(164,39,44,.12);
+}
+
+/* TRENDING ICONS */
+.trend-icon {
+  background: rgba(164,39,44,.08);
+  color: #A4272C;
+}
+
+/* PANEL ICONS */
+.panel-icon {
+  color: #A4272C;
+  border-color: rgba(164,39,44,.45);
+}
+
+/* DARK MODE */
+html[data-theme="dark"] {
+  --blue: #D45B61;
+  --glow: #C94C53;
+  --line: rgba(201,76,83,.25);
+  --shadow: 0 16px 45px rgba(164,39,44,.12);
+}
+
+html[data-theme="dark"] .top-story {
+  color: #F0A0A3;
+  background: rgba(164,39,44,.15);
+  border-color: #C94C53;
+  box-shadow: 0 0 15px rgba(164,39,44,.2);
+}
+
+html[data-theme="dark"] .chip {
+  color: #F0A0A3;
+  background: rgba(164,39,44,.12);
+  border-color: rgba(201,76,83,.4);
+}
+
+html[data-theme="dark"] .chip:hover,
+html[data-theme="dark"] .chip.active {
+  color: #fff;
+  background: linear-gradient(180deg, #B7353B, #8F2026);
+}
+
+html[data-theme="dark"] .primary-btn {
+  background: linear-gradient(180deg, #B7353B, #8F2026);
+}
