@@ -473,3 +473,27 @@ html[data-theme="dark"] .primary-btn {
     border-bottom: 1px solid rgba(164, 39, 44, 0.25);
   }
 }
+
+/* Refine editorial hero spacing and button */
+.hero-editorial {
+  padding-top: 24px;
+  padding-bottom: 12px;
+  margin-bottom: 0;
+}
+
+.hero-lead {
+  align-items: flex-start;
+  padding-right: 34px;
+}
+
+.hero-lead .primary-btn {
+  width: fit-content !important;
+  max-width: max-content;
+  align-self: flex-start;
+  display: inline-flex;
+  padding: 13px 22px;
+}
+
+.discovery {
+  padding-top: 0;
+}
