@@ -1,0 +1,255 @@
+media:
+  - name: article_images
+    label: Article Images
+    input: assets/images
+    output: /assets/images
+    extensions:
+      - webp
+      - jpg
+      - jpeg
+      - png
+    rename: safe
+
+  - name: author_images
+    label: Author Images
+    input: assets/authors
+    output: /assets/authors
+    extensions:
+      - webp
+      - jpg
+      - jpeg
+      - png
+    rename: safe
+
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    format: yaml-frontmatter
+
+    view:
+      primary: title
+      fields:
+        - title
+        - type
+        - category
+        - date
+        - author
+      sort: date
+      order: desc
+
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+
+      - name: slug
+        label: URL Slug
+        type: string
+        description: Optional. Use lowercase words separated by hyphens. If left blank, the article filename is used. Avoid changing a published slug unless a redirect is planned.
+
+      - name: type
+        label: Content Type
+        type: select
+        required: true
+        options:
+          values:
+            - News
+            - Insight
+            - Explainer
+
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Cooling
+            - Power
+            - Grid & Energy
+            - Projects & Deals
+
+      - name: author
+        label: Author
+        type: string
+        default: Fara Sidhik
+        required: true
+
+      - name: author_image
+        label: Author Image
+        type: image
+        options:
+          media: author_images
+
+      - name: tags
+        label: Tags
+        type: select
+        options:
+          multiple: true
+          values:
+
+            # Companies
+            - Vertiv
+            - Schneider Electric
+            - Motivair
+            - Eaton
+            - Boyd Thermal
+            - nVent
+            - CoolIT
+            - Submer
+            - LiquidStack
+            - STULZ
+            - Rittal
+            - Delta Electronics
+            - Daikin
+            - Carrier
+            - Trane
+            - Johnson Controls
+            - ABB
+            - Siemens
+            - Cummins
+            - Caterpillar
+            - Rolls-Royce
+            - Legrand
+            - Nvidia
+            - Equinix
+            - Digital Realty
+            - AWS
+            - Microsoft
+            - Google
+            - Meta
+            - Oracle
+            - OpenAI
+
+            # Cooling technology
+            - Liquid Cooling
+            - Direct-to-Chip
+            - Immersion Cooling
+            - CDU
+            - Rear-Door Heat Exchanger
+            - Chillers
+            - Air Cooling
+            - Heat Reuse
+            - Water Use
+            - Dielectric Fluids
+            - Cold Plates
+            - PUE
+
+            # Power technology
+            - UPS
+            - Batteries
+            - Lithium-Ion
+            - Switchgear
+            - Transformers
+            - Generators
+            - Gas Turbines
+            - Fuel Cells
+            - Small Modular Reactors
+            - High-Voltage DC
+            - 800V DC
+            - Busway
+            - Microgrids
+            - Backup Power
+
+            # Grid and energy
+            - Grid Connection
+            - Interconnection
+            - Utilities
+            - Power Purchase Agreements
+            - Renewable Energy
+            - Nuclear Energy
+            - Natural Gas
+            - Energy Policy
+            - Regulation
+            - Power Shortage
+
+            # Facility type
+            - Hyperscale
+            - Colocation
+            - AI Data Centers
+            - Edge
+            - Enterprise
+
+            # Region
+            - North America
+            - Europe
+            - Middle East
+            - Asia-Pacific
+            - Latin America
+            - Africa
+
+            # Event types
+            - Product Launch
+            - Order
+            - Acquisition
+            - Funding Round
+            - Partnership
+            - Project Announcement
+            - Earnings
+            - Standards
+            - Research
+
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+
+      - name: time
+        label: Publish Time
+        type: string
+        description: Use 24-hour format, for example 14:30
+
+      - name: home_image
+        label: Popular News Image
+        type: image
+        options:
+          media: article_images
+        description: Used only for the Popular News card on the homepage. It will not appear at the top of the article.
+
+      - name: home_image_alt
+        label: Popular News Image Alt Text
+        type: string
+        description: Describe the Popular News image for accessibility and search engines.
+
+      - name: featured_home
+        label: Show in Popular News
+        type: select
+        required: true
+        options:
+          values:
+            - value: true
+              label: Yes
+            - value: false
+              label: No
+
+      - name: key_point_1
+        label: Key Point 1
+        type: string
+
+      - name: key_point_2
+        label: Key Point 2
+        type: string
+
+      - name: key_point_3
+        label: Key Point 3
+        type: string
+
+      - name: seo_title
+        label: SEO Title
+        type: string
+
+      - name: meta_description
+        label: Meta Description
+        type: text
+
+      - name: body
+        label: Article Body
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: article_images
+          switcher: true
