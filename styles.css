@@ -370,3 +370,13 @@ html[data-theme="dark"] .chip.active {
 html[data-theme="dark"] .primary-btn {
   background: linear-gradient(180deg, #B7353B, #8F2026);
 }
+
+
+/* REMOVE DUPLICATE HOMEPAGE SEARCH STRIP */
+.home-search {
+  display: none !important;
+}
+
+.discovery {
+  padding-top: 0;
+}
