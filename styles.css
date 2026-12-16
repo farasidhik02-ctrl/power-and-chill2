@@ -205,3 +205,62 @@ html[data-theme="dark"] .chip.active {
     letter-spacing: .3px;
   }
 }
+
+/* FIX: POWER & CHILL HEADER LOGO SIZE */
+
+.site-header {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.site-header .header-inner {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-header .wordmark {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 480px !important;
+  height: auto !important;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.site-header .wordmark img {
+  display: block !important;
+  width: 75px !important;
+  height: 75px !important;
+  max-width: 75px !important;
+  max-height: 75px !important;
+  object-fit: contain !important;
+  flex-shrink: 0;
+}
+
+.site-header .wordmark .brand-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px;
+}
+
+.site-header .nav-glass {
+  flex: 1 1 500px;
+}
+
+@media (max-width: 600px) {
+  .site-header .wordmark img {
+    width: 55px !important;
+    height: 55px !important;
+  }
+
+  .site-header .wordmark .brand-copy strong {
+    font-size: 21px !important;
+  }
+}
+
