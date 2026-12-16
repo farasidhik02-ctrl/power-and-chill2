@@ -538,3 +538,30 @@ html[data-theme="dark"] .primary-btn {
     margin-top: 45px;
   }
 }
+
+
+/* Remove the long pill behind the navigation */
+.nav-glass {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+
+/* Keep navigation links and search icon aligned */
+.nav-glass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.desktop-nav {
+  flex-wrap: nowrap;
+}
+
+.nav-search {
+  flex-shrink: 0;
+}
