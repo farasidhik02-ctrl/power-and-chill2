@@ -29,11 +29,11 @@ document.querySelectorAll('[data-back]').forEach(el=>el.addEventListener('click'
 const modal=document.getElementById('subscribeModal');document.querySelectorAll('[data-subscribe]').forEach(b=>b.addEventListener('click',()=>modal?.showModal()));document.querySelector('[data-close-subscribe]')?.addEventListener('click',()=>modal?.close());document.getElementById('waitlistForm')?.addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('waitlistEmail').value.trim();if(!email)return;window.location.href='mailto:editor@powerandchill.example?subject='+encodeURIComponent('Power & Chill newsletter waitlist')+'&body='+encodeURIComponent('Please add '+email+' to the Power & Chill newsletter launch list.');});
 </script>`;
 function header(){return `<header class="site-header"><div class="shell header-inner">
+
 <a class="wordmark" href="/" aria-label="Power &amp; Chill home">
   <img
     src="/assets/power-and-chill-logo.png"
     alt="Power & Chill"
-    style="width:55px;height:55px;object-fit:contain;"
   >
   <span class="brand-copy">
     <strong>POWER &amp; CHILL</strong>
