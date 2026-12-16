@@ -47,7 +47,33 @@ function tagsHtml(tags){if(!Array.isArray(tags)||!tags.length)return'';return `<
 function trendingTags(articles){const recent=articles.slice(0,10),m=new Map();for(const a of recent)for(const t of (Array.isArray(a.tags)?a.tags:[]))m.set(t,(m.get(t)||0)+1);return [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);}
 
 function renderHome(articles){const hero=articles[0],latest=articles.filter(a=>a.type==='News'&&a.slug!==hero.slug).slice(0,5),trending=trendingTags(articles),insight=articles.find(a=>a.type==='Insight')||articles[1],explainer=articles.find(a=>a.type==='Explainer')||articles[2],popular=articles.find(a=>a.featured_home===true||String(a.featured_home).toLowerCase()==='true')||articles.find(a=>a.category==='Power')||articles[3];const schema=JSON.stringify({'@context':'https://schema.org','@type':'NewsMediaOrganization',name:'Power & Chill',url:DOMAIN+'/'});const cats=['All','Cooling','Power','Grid & Energy','Projects & Deals'];return `${head('Power & Chill | Data Center Power & Cooling News and Intelligence','Independent coverage of the power and cooling technology, projects and deals behind data centers worldwide.',DOMAIN+'/','website',schema,'/assets/visuals/hero2-light.webp')}${header()}<main class="home-main">
-<section class="hero shell"><div class="hero-copy"><div class="hero-meta"><span class="top-story">TOP STORY</span><span>${esc(hero.category||'Business')}</span><span>•</span><span>${fmtShort(hero.date).toUpperCase()}</span></div><h1>${esc(hero.title)}</h1><p>${esc(hero.meta_description||'The latest consequential development in data center power and cooling, with the context that matters.')}</p><div class="hero-buttons"><a class="primary-btn" href="${articleUrl(hero)}">Read the full story <b>→</b></a><a class="secondary-btn" href="/news/">More top stories</a></div></div><div class="hero-visual"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/visuals/hero2-dark.webp"><img class="hero-light-art" src="/assets/visuals/hero2-light.webp" alt="Connected digital globe"><img class="hero-dark-art" src="/assets/visuals/hero2-dark.webp" alt="Connected digital globe"></picture></div></section>
+
+<section class="hero-editorial shell">
+  <div class="hero-lead">
+    <div class="hero-meta">
+      <span class="top-story">TOP STORY</span>
+      <span>${esc(hero.category||'Business')}</span>
+      <span>•</span>
+      <span>${fmtShort(hero.date).toUpperCase()}</span>
+    </div>
+    <h1>${esc(hero.title)}</h1>
+    <p>${esc(hero.meta_description||'The latest consequential development in data center power and cooling, with the context that matters.')}</p>
+    <a class="primary-btn" href="${articleUrl(hero)}">Read the full story <b>→</b></a>
+  </div>
+  <div class="hero-side-stories">
+    ${articles.filter(a=>a.slug!==hero.slug).slice(0,3).map(a=>`
+      <a class="hero-side-story" href="${articleUrl(a)}">
+        <div>
+          <span>${esc(a.category||'Business')}</span>
+          <h3>${esc(a.title)}</h3>
+          <small>${fmtShort(a.date)}</small>
+        </div>
+        <b>→</b>
+      </a>
+    `).join('')}
+  </div>
+</section>
+
 <section class="discovery shell"><form class="home-search" action="/search/"><span>⌕</span><input name="q" aria-label="Search" placeholder="Search articles, technologies, companies, regions..."><kbd>/</kbd></form><div class="filter-row"><div class="chips">${cats.map((c,i)=>`<a class="chip ${i===0?'active':''}" href="${i===0?'/news/':categoryUrl(c)}">${c}</a>`).join('')}</div><span class="global-pill">◎ &nbsp; Global⌄</span></div></section>
 <section class="news-grid shell"><div class="glass-panel latest-panel"><div class="panel-title"><h2><span class="panel-icon">◉</span> Latest News</h2><a href="/news/">View all →</a></div><div class="latest-list">${latest.map((a,i)=>`<a class="latest-row" href="${articleUrl(a)}"><time>${esc(a.time||'--:--')}</time><img src="/assets/visuals/thumb-${i+1}.webp" alt=""><strong>${esc(a.title)}</strong><span>→</span></a>`).join('')}</div></div><aside class="glass-panel trending-panel"><div class="panel-title"><h2><span class="panel-icon">✣</span> Trending Topics</h2></div><div class="trend-list">${trending.map((t,i)=>`<a href="${tagUrl(t)}"><span class="trend-icon">${['⌘','△','▣','♡','⬡'][i]||'•'}</span><strong>${esc(t)}</strong><span>→</span></a>`).join('')}</div></aside></section>
 <section class="feature-grid shell">${homeFeature('Insights',insight,'insights')}${homeFeature('Explainers',explainer,'explainers')}${homeFeature('Featured',popular,'featured')}</section>
