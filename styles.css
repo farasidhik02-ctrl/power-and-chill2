@@ -737,11 +737,11 @@ html[data-theme="dark"] .site-header::before {
 
 /* Slightly reduce the gap between header and hero */
 .hero-editorial {
-  margin-top: 22px;
+  margin-top: 10px;
 }
 
 @media (max-width: 700px) {
   .hero-editorial {
-    margin-top: 18px;
+    margin-top: 12px;
   }
 }
