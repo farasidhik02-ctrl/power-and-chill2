@@ -1,3 +1,0 @@
----
-name: "Direct-to-Chip"
----
