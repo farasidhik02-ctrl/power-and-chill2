@@ -5,7 +5,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const input = await request.json();
     const { filename, source, idempotencyKey } = input || {};
-    if (!filename || !/^[a-z0-9]+(?:-[a-z0-9]+)*\\.md$/.test(filename)) {
+    if (!filename || !/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(filename)) {
       return json({ error: "The article filename is invalid." }, 400);
     }
     if (typeof source !== "string" || !source.trim() || source.length > 5 * 1024 * 1024) {
