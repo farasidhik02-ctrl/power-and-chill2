@@ -5,18 +5,19 @@ export async function onRequestPost({ request, env }) {
   try {
     const input = await request.json();
     const { filename, source, idempotencyKey } = input || {};
-    if (!filename || !/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(filename)) {
+    if (!filename || !/^[a-z0-9]+(?:-[a-z0-9]+)*\\.md$/.test(filename)) {
       return json({ error: "The article filename is invalid." }, 400);
     }
     if (typeof source !== "string" || !source.trim() || source.length > 5 * 1024 * 1024) {
       return json({ error: "The Markdown file is empty or larger than 5 MB." }, 400);
     }
-    if (!source.startsWith("---\n") && !source.startsWith("---\r\n")) {
+    if (!source.startsWith("---\\n") && !source.startsWith("---\\r\\n")) {
       return json({ error: "This Markdown file needs YAML frontmatter at the top, between --- lines." }, 400);
     }
     const id = await repositoryId(env);
-    const key = typeof idempotencyKey === "string" && /^[A-Za-z0-9._:-]{8,200}$/.test(idempotencyKey)
-      ? idempotencyKey\n      : "import-" + crypto.randomUUID().replace(/-/g, "");
+    const key = (typeof idempotencyKey === "string" && /^[A-Za-z0-9._:-]{8,200}$/.test(idempotencyKey))
+      ? idempotencyKey
+      : "import-" + crypto.randomUUID().replace(/-/g, "");
     const result = await cmsRequest(env, "/repositories/" + encodeURIComponent(id) +
       "/branches/" + encodeURIComponent("main") + "/collections/articles/entries", {
         method: "POST",
