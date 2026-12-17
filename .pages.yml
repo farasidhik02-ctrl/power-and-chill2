@@ -24,7 +24,7 @@ media:
 
 content:
   - name: tags
-    label: Tag Library
+    label: Tags
     type: collection
     path: content/tags
     format: yaml-frontmatter
@@ -53,11 +53,11 @@ content:
         - title
         - type
         - category
-        - category_secondary
-        - date
-        - author
+        - secondary_category
         - draft
         - top_story
+        - date
+        - author
       sort: date
       order: desc
 
@@ -93,7 +93,7 @@ content:
             - Grid & Energy
             - Projects & Deals
 
-      - name: category_secondary
+      - name: secondary_category
         label: Secondary Category (Optional)
         type: select
         options:
@@ -102,18 +102,6 @@ content:
             - Power
             - Grid & Energy
             - Projects & Deals
-
-      - name: draft
-        label: Save as Draft
-        type: boolean
-        default: false
-        description: Draft articles are excluded from the public website until this is turned off.
-
-      - name: top_story
-        label: Top Story on Homepage
-        type: boolean
-        default: false
-        description: Select this to make the article the homepage lead story. If multiple articles are selected, the newest one wins.
 
       - name: author
         label: Author
@@ -130,112 +118,13 @@ content:
       - name: tags
         label: Tags
         type: reference
+        description: Select tags from the Tags collection. To create a new tag, add it there first.
         options:
           collection: tags
           multiple: true
-          value: "{primary}"
-          label: "{primary}"
-
-            # Companies
-            - Vertiv
-            - Schneider Electric
-            - Motivair
-            - Eaton
-            - Boyd Thermal
-            - nVent
-            - CoolIT
-            - Submer
-            - LiquidStack
-            - STULZ
-            - Rittal
-            - Delta Electronics
-            - Daikin
-            - Carrier
-            - Trane
-            - Johnson Controls
-            - ABB
-            - Siemens
-            - Cummins
-            - Caterpillar
-            - Rolls-Royce
-            - Legrand
-            - Nvidia
-            - Equinix
-            - Digital Realty
-            - AWS
-            - Microsoft
-            - Google
-            - Meta
-            - Oracle
-            - OpenAI
-
-            # Cooling technology
-            - Liquid Cooling
-            - Direct-to-Chip
-            - Immersion Cooling
-            - CDU
-            - Rear-Door Heat Exchanger
-            - Chillers
-            - Air Cooling
-            - Heat Reuse
-            - Water Use
-            - Dielectric Fluids
-            - Cold Plates
-            - PUE
-
-            # Power technology
-            - UPS
-            - Batteries
-            - Lithium-Ion
-            - Switchgear
-            - Transformers
-            - Generators
-            - Gas Turbines
-            - Fuel Cells
-            - Small Modular Reactors
-            - High-Voltage DC
-            - 800V DC
-            - Busway
-            - Microgrids
-            - Backup Power
-
-            # Grid and energy
-            - Grid Connection
-            - Interconnection
-            - Utilities
-            - Power Purchase Agreements
-            - Renewable Energy
-            - Nuclear Energy
-            - Natural Gas
-            - Energy Policy
-            - Regulation
-            - Power Shortage
-
-            # Facility type
-            - Hyperscale
-            - Colocation
-            - AI Data Centers
-            - Edge
-            - Enterprise
-
-            # Region
-            - North America
-            - Europe
-            - Middle East
-            - Asia-Pacific
-            - Latin America
-            - Africa
-
-            # Event types
-            - Product Launch
-            - Order
-            - Acquisition
-            - Funding Round
-            - Partnership
-            - Project Announcement
-            - Earnings
-            - Standards
-            - Research
+          search: "name"
+          value: "{name}"
+          label: "{name}"
 
       - name: date
         label: Publish Date
@@ -269,6 +158,18 @@ content:
               label: Yes
             - value: false
               label: No
+
+      - name: draft
+        label: Save as Draft
+        type: boolean
+        default: false
+        description: Draft articles are excluded from the public website until this is turned off.
+
+      - name: top_story
+        label: Top Story on Homepage
+        type: boolean
+        default: false
+        description: Select this to make the article the homepage lead story. If multiple articles are selected, the newest one wins.
 
       - name: key_point_1
         label: Key Point 1
