@@ -745,3 +745,19 @@ html[data-theme="dark"] .site-header::before {
     margin-top: 12px;
   }
 }
+
+
+/* Tighten spacing between article paragraphs and subheadings */
+.prose p {
+  margin-bottom: 1em;
+}
+
+.prose h2 {
+  margin-top: 1em;
+  margin-bottom: .55em;
+}
+
+.prose h3 {
+  margin-top: 1em;
+  margin-bottom: .5em;
+}
