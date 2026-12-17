@@ -123,12 +123,11 @@ content:
         type: boolean
         default: false
 
-      - name: hero_position
-        label: Homepage Supporting Story
-        type: select
-        description: Choose one of the three supporting-story positions. Only Insights and Explainers appear here.
-        options:
-          values: [None, Supporting Story 1, Supporting Story 2, Supporting Story 3]
+      - name: supporting_story
+        label: Show as Supporting Story
+        type: boolean
+        description: Turn on for an Insight or Explainer to include it in the homepage supporting stories. News articles are never shown here.
+        default: false
 
       - name: top_story
         label: Top Story
