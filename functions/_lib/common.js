@@ -10,8 +10,8 @@ export function json(data, status = 200) {
 }
 
 export function authorized(request, env) {
-  const expected = env.IMPORTER_PASSWORD;
-  const supplied = request.headers.get("x-importer-password") || "";
+  const expected = String(env.IMPORTER_PASSWORD || "").trim();
+  const supplied = String(request.headers.get("x-importer-password") || "").trim();
   return Boolean(expected && supplied && supplied === expected);
 }
 
