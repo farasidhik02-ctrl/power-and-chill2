@@ -4,7 +4,7 @@ export async function onRequestPost({ request, env }) {
   if (!authorized(request, env)) return json({ error: "Importer password is incorrect." }, 401);
   try {
     const input = await request.json();
-    const { filename, source } = input || {};
+    const { filename, source, idempotencyKey } = input || {};
     if (!filename || !/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(filename)) {
       return json({ error: "The article filename is invalid." }, 400);
     }
@@ -15,7 +15,7 @@ export async function onRequestPost({ request, env }) {
       return json({ error: "This Markdown file needs YAML frontmatter at the top, between --- lines." }, 400);
     }
     const id = await repositoryId(env);
-    const key = "import-" + crypto.randomUUID().replace(/-/g, "");
+    const key = typeof idempotencyKey === "string" && /^[A-Za-z0-9._:-]{8,200}$/.test(idempotencyKey)\n      ? idempotencyKey\n      : "import-" + crypto.randomUUID().replace(/-/g, "");
     const result = await cmsRequest(env, "/repositories/" + encodeURIComponent(id) +
       "/branches/" + encodeURIComponent("main") + "/collections/articles/entries", {
         method: "POST",
