@@ -4,7 +4,10 @@ export async function onRequestPost({ request, env }) {
   if (!authorized(request, env)) return json({ error: "Importer password is incorrect." }, 401);
   try {
     const input = await request.json();
-    const { source, idempotencyKey } = input || {};
+    const { filename, source, idempotencyKey } = input || {};
+    if (!filename || !/^[a-z0-9]+(?:-[a-z0-9]+)*\\.md$/.test(filename)) {
+      return json({ error: "The article filename is invalid." }, 400);
+    }
     if (typeof source !== "string" || !source.trim() || source.length > 5 * 1024 * 1024) {
       return json({ error: "The Markdown file is empty or larger than 5 MB." }, 400);
     }
@@ -20,6 +23,7 @@ export async function onRequestPost({ request, env }) {
         method: "POST",
         headers: { "Idempotency-Key": key },
         body: JSON.stringify({
+          filename,
           source,
           message: "Import article from Power & Chill Markdown importer"
         })
