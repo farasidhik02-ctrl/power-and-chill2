@@ -23,6 +23,24 @@ media:
 
 
 content:
+  - name: tags
+    label: Tags
+    type: collection
+    path: content/tags
+    format: yaml
+    filename: "{primary}.yml"
+    view:
+      primary: name
+      fields:
+        - name
+      sort: name
+      order: asc
+    fields:
+      - name: name
+        label: Tag Name
+        type: string
+        required: true
+
   - name: articles
     label: Articles
     type: collection
@@ -72,6 +90,16 @@ content:
             - Grid & Energy
             - Projects & Deals
 
+      - name: secondary_category
+        label: Secondary Category (Optional)
+        type: select
+        options:
+          values:
+            - Cooling
+            - Power
+            - Grid & Energy
+            - Projects & Deals
+
       - name: author
         label: Author
         type: string
@@ -86,111 +114,14 @@ content:
 
       - name: tags
         label: Tags
-        type: select
+        type: reference
+        description: Select tags from the Tags collection. To create a new tag, add it there first.
         options:
+          collection: tags
           multiple: true
-          values:
-
-            # Companies
-            - Vertiv
-            - Schneider Electric
-            - Motivair
-            - Eaton
-            - Boyd Thermal
-            - nVent
-            - CoolIT
-            - Submer
-            - LiquidStack
-            - STULZ
-            - Rittal
-            - Delta Electronics
-            - Daikin
-            - Carrier
-            - Trane
-            - Johnson Controls
-            - ABB
-            - Siemens
-            - Cummins
-            - Caterpillar
-            - Rolls-Royce
-            - Legrand
-            - Nvidia
-            - Equinix
-            - Digital Realty
-            - AWS
-            - Microsoft
-            - Google
-            - Meta
-            - Oracle
-            - OpenAI
-
-            # Cooling technology
-            - Liquid Cooling
-            - Direct-to-Chip
-            - Immersion Cooling
-            - CDU
-            - Rear-Door Heat Exchanger
-            - Chillers
-            - Air Cooling
-            - Heat Reuse
-            - Water Use
-            - Dielectric Fluids
-            - Cold Plates
-            - PUE
-
-            # Power technology
-            - UPS
-            - Batteries
-            - Lithium-Ion
-            - Switchgear
-            - Transformers
-            - Generators
-            - Gas Turbines
-            - Fuel Cells
-            - Small Modular Reactors
-            - High-Voltage DC
-            - 800V DC
-            - Busway
-            - Microgrids
-            - Backup Power
-
-            # Grid and energy
-            - Grid Connection
-            - Interconnection
-            - Utilities
-            - Power Purchase Agreements
-            - Renewable Energy
-            - Nuclear Energy
-            - Natural Gas
-            - Energy Policy
-            - Regulation
-            - Power Shortage
-
-            # Facility type
-            - Hyperscale
-            - Colocation
-            - AI Data Centers
-            - Edge
-            - Enterprise
-
-            # Region
-            - North America
-            - Europe
-            - Middle East
-            - Asia-Pacific
-            - Latin America
-            - Africa
-
-            # Event types
-            - Product Launch
-            - Order
-            - Acquisition
-            - Funding Round
-            - Partnership
-            - Project Announcement
-            - Earnings
-            - Standards
-            - Research
+          search: "name"
+          value: "{name}"
+          label: "{name}"
 
       - name: date
         label: Publish Date
@@ -225,6 +156,16 @@ content:
             - value: false
               label: No
 
+      - name: draft
+        label: Save as Draft (hide from the public site)
+        type: boolean
+        default: false
+
+      - name: top_story
+        label: Top Story
+        type: boolean
+        default: false
+
       - name: key_point_1
         label: Key Point 1
         type: string
@@ -253,3 +194,6 @@ content:
           format: markdown
           media: article_images
           switcher: true
+settings:
+  content:
+    merge: true
