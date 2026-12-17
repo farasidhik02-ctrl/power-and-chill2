@@ -89,6 +89,7 @@ let originalText = "";
 let originalFrontmatter = "";
 let articleBody = "";
 let tagNames = [];
+let selectedTagSet = new Set();
 let currentIdempotencyKey = "";
 
 const $ = id => document.getElementById(id);
@@ -167,14 +168,14 @@ function renderTags() {
   tagNames.filter(t=>t.toLowerCase().includes(q)).forEach((tag,i)=>{
     const label=document.createElement("label"); label.className="import-tag";
     const cb=document.createElement("input"); cb.type="checkbox"; cb.value=tag;
-    cb.checked=getList(originalFrontmatter,"tags").some(t=>t.toLowerCase()===tag.toLowerCase());
-    cb.addEventListener("change",updateTagCount);
+    cb.checked=selectedTagSet.has(tag);
+    cb.addEventListener("change",()=>{if(cb.checked)selectedTagSet.add(tag);else selectedTagSet.delete(tag);updateTagCount();});
     const span=document.createElement("span"); span.textContent=tag;
     label.append(cb,span); $("tags").append(label);
   });
   updateTagCount();
 }
-function selectedTags() { return [...$("tags").querySelectorAll("input:checked")].map(x=>x.value); }
+function selectedTags() { return [...selectedTagSet]; }
 function updateTagCount() {
   const n=selectedTags().length;
   $("tag-count").textContent=n+" selected · Choose 1–5 tags.";
@@ -189,6 +190,7 @@ function loadFile(file) {
     const match=originalText.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
     if(!match) { showStatus("file-status","I couldn't find YAML frontmatter. Start the file with --- then your article fields, another --- and the article body.","error"); return; }
     originalFrontmatter=match[1]; articleBody=match[2]||""; currentIdempotencyKey="import-"+crypto.randomUUID().replace(/-/g,"");
+    selectedTagSet=new Set(getList(originalFrontmatter,"tags").map(t=>tagNames.find(x=>x.toLowerCase()===t.toLowerCase())).filter(Boolean));
     $("title").value=getField(originalFrontmatter,"title");
     $("type").value=getField(originalFrontmatter,"type");
     $("category").value=getField(originalFrontmatter,"category");
