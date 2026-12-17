@@ -85,6 +85,7 @@
 </main>
 <script>
 let importerPassword = "";
+let typedPassword = "";
 let originalText = "";
 let originalFrontmatter = "";
 let articleBody = "";
@@ -147,7 +148,7 @@ function removeField(fm,key) {
 function slugify(s) { return String(s||"").toLowerCase().trim().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
 
 async function connect() {
-  importerPassword=$("password").value;
+  importerPassword=$("password").value || typedPassword;
   if(!importerPassword) { showStatus("connect-status","Enter your importer password first.","error"); return; }
   $("connect-btn").disabled=true;
   try {
@@ -227,8 +228,10 @@ async function importArticle() {
     btn.textContent="Imported";
   } catch(e) { showStatus("import-status",e.message,"error"); btn.textContent="Import article into Pages CMS"; btn.disabled=false; }
 }
+$("password").addEventListener("input",e=>{typedPassword=e.target.value;});
+$("password").addEventListener("change",e=>{typedPassword=e.target.value;});
 $("connect-btn").addEventListener("click",connect);
-$("password").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
+$("password").addEventListener("keydown",e=>{typedPassword=e.target.value;if(e.key==="Enter")connect()});
 $("file").addEventListener("change",e=>loadFile(e.target.files[0]));
 $("tag-search").addEventListener("input",renderTags);
 $("import-btn").addEventListener("click",importArticle);
