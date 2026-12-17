@@ -53,8 +53,11 @@ content:
         - title
         - type
         - category
+        - category_secondary
         - date
         - author
+        - draft
+        - top_story
       sort: date
       order: desc
 
