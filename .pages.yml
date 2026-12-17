@@ -23,6 +23,24 @@ media:
 
 
 content:
+  - name: tags
+    label: Tag Library
+    type: collection
+    path: content/tags
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: name
+      fields:
+        - name
+      sort: name
+      order: asc
+    fields:
+      - name: name
+        label: Tag Name
+        type: string
+        required: true
+
   - name: articles
     label: Articles
     type: collection
@@ -35,8 +53,11 @@ content:
         - title
         - type
         - category
+        - category_secondary
         - date
         - author
+        - draft
+        - top_story
       sort: date
       order: desc
 
@@ -62,7 +83,7 @@ content:
             - Explainer
 
       - name: category
-        label: Category
+        label: Primary Category
         type: select
         required: true
         options:
@@ -71,6 +92,28 @@ content:
             - Power
             - Grid & Energy
             - Projects & Deals
+
+      - name: category_secondary
+        label: Secondary Category (Optional)
+        type: select
+        options:
+          values:
+            - Cooling
+            - Power
+            - Grid & Energy
+            - Projects & Deals
+
+      - name: draft
+        label: Save as Draft
+        type: boolean
+        default: false
+        description: Draft articles are excluded from the public website until this is turned off.
+
+      - name: top_story
+        label: Top Story on Homepage
+        type: boolean
+        default: false
+        description: Select this to make the article the homepage lead story. If multiple articles are selected, the newest one wins.
 
       - name: author
         label: Author
@@ -86,10 +129,12 @@ content:
 
       - name: tags
         label: Tags
-        type: select
+        type: reference
         options:
+          collection: tags
           multiple: true
-          values:
+          value: "{primary}"
+          label: "{primary}"
 
             # Companies
             - Vertiv
@@ -253,3 +298,6 @@ content:
           format: markdown
           media: article_images
           switcher: true
+settings:
+  content:
+    merge: true
