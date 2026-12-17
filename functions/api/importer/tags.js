@@ -1,7 +1,11 @@
 import { authorized, cmsRequest, json, parseTagName, repositoryId } from "../../_lib/common.js";
 
 export async function onRequestGet({ request, env }) {
-  if (!authorized(request, env)) return json({ error: "Enter the importer password to continue." }, 401);
+  const expected = String(env.IMPORTER_PASSWORD || "").trim();
+  const supplied = String(request.headers.get("x-importer-password") || "").trim();
+  if (!expected) return json({ error: "Server configuration issue: Cloudflare is not passing the IMPORTER_PASSWORD secret to this function." }, 500);
+  if (!supplied) return json({ error: "No password was received by the server. Please enter it again." }, 401);
+  if (supplied !== expected) return json({ error: "The server received a password, but it does not match the configured IMPORTER_PASSWORD secret." }, 401);
   try {
     const id = await repositoryId(env);
     const data = await cmsRequest(env, "/repositories/" + encodeURIComponent(id) +
