@@ -123,6 +123,13 @@ content:
         type: boolean
         default: false
 
+      - name: hero_position
+        label: Homepage Supporting Story
+        type: select
+        description: Choose one of the three supporting-story positions. Only Insights and Explainers appear here.
+        options:
+          values: [None, Supporting Story 1, Supporting Story 2, Supporting Story 3]
+
       - name: top_story
         label: Top Story
         type: boolean
