@@ -89,6 +89,7 @@ let originalText = "";
 let originalFrontmatter = "";
 let articleBody = "";
 let tagNames = [];
+let currentIdempotencyKey = "";
 
 const $ = id => document.getElementById(id);
 function showStatus(id, message, kind) {
@@ -185,9 +186,9 @@ function loadFile(file) {
   const reader=new FileReader();
   reader.onload=()=>{
     originalText=String(reader.result||"");
-    const match=originalText.match(/^---\r?\n([\s\S]*?)\\r?\n---\\r?\n?([\s\S]*)$/);
+    const match=originalText.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
     if(!match) { showStatus("file-status","I couldn't find YAML frontmatter. Start the file with --- then your article fields, another --- and the article body.","error"); return; }
-    originalFrontmatter=match[1]; articleBody=match[2]||"";
+    originalFrontmatter=match[1]; articleBody=match[2]||""; currentIdempotencyKey="import-"+crypto.randomUUID().replace(/-/g,"");
     $("title").value=getField(originalFrontmatter,"title");
     $("type").value=getField(originalFrontmatter,"type");
     $("category").value=getField(originalFrontmatter,"category");
@@ -217,7 +218,7 @@ async function importArticle() {
   const source="---\n"+fm.trim()+"\n---\n\n"+articleBody.replace(/^\s+/,"");
   const btn=$("import-btn"); btn.disabled=true; btn.textContent="Importing…";
   try {
-    const r=await fetch("/api/importer",{method:"POST",headers:{"content-type":"application/json","x-importer-password":importerPassword},body:JSON.stringify({filename:slug+".md",source})});
+    const r=await fetch("/api/importer",{method:"POST",headers:{"content-type":"application/json","x-importer-password":importerPassword},body:JSON.stringify({filename:slug+".md",source,idempotencyKey:currentIdempotencyKey})});
     const data=await r.json();
     if(!r.ok) throw new Error(data.error||"The import failed.");
     showStatus("import-status","Article added to Pages CMS: "+(data.path||("content/articles/"+slug+".md"))+". "+($("draft").checked?"It was saved as a draft.":"It was imported as published content.")+" You can now open Pages CMS to review it.","success");
