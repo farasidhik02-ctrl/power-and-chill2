@@ -26,16 +26,16 @@
 .import-secondary{background:transparent;color:var(--text);border:1px solid var(--line,rgba(127,127,127,.35))}
 .import-status{margin-top:14px;padding:12px 14px;border-radius:10px;line-height:1.5;display:none}
 .import-status.show{display:block}.import-status.error{background:rgba(190,50,50,.12);color:#d66}.import-status.success{background:rgba(40,150,100,.12);color:#29976a}
-.import-tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px;max-height:220px;overflow:auto;padding:9px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:10px;align-content:start}
-.import-tag{display:flex;align-items:center;gap:7px;font-size:12px;padding:7px 9px;min-width:0;min-height:32px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:8px;background:rgba(127,127,127,.045);cursor:pointer;line-height:1.25}
-.import-tag:has(input:checked){border-color:var(--accent,#176b60);background:rgba(23,107,96,.12)}
-.import-tag input{margin:0;flex:0 0 auto;width:13px;height:13px;accent-color:var(--accent,#176b60)}
-.import-tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.import-tags#tags{display:flex!important;flex-flow:row wrap!important;align-content:flex-start;align-items:flex-start;gap:7px;max-height:190px;overflow-y:auto;overflow-x:hidden;padding:9px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:10px}
+.import-tags#tags .import-tag{display:inline-flex!important;flex:0 0 auto!important;align-items:center;width:auto!important;max-width:190px;min-width:0;gap:6px;font-size:12px;padding:6px 9px;min-height:30px;margin:0;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:999px;background:rgba(127,127,127,.045);cursor:pointer;line-height:1.2}
+.import-tags#tags .import-tag:has(input:checked){border-color:var(--accent,#176b60);background:rgba(23,107,96,.12)}
+.import-tags#tags .import-tag input{display:inline-block!important;margin:0!important;flex:0 0 auto;width:13px;height:13px;accent-color:var(--accent,#176b60)}
+.import-tags#tags .import-tag span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .import-preview{white-space:pre-wrap;max-height:260px;overflow:auto;padding:14px;border-radius:10px;background:rgba(127,127,127,.08);font:13px/1.6 ui-monospace,monospace}
 .import-help{font-size:12px;color:var(--muted);line-height:1.55}
 .import-check{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:14px}
 #editor,#upload-card{display:none}
-@media(max-width:650px){.import-row{grid-template-columns:1fr}.import-tags{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.import-card{padding:18px}.importer-shell{margin-top:30px}}
+@media(max-width:650px){.import-row{grid-template-columns:1fr}.import-tags#tags{gap:6px;max-height:180px}.import-tags#tags .import-tag{max-width:160px}.import-card{padding:18px}.importer-shell{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -225,7 +225,7 @@ async function importArticle() {
   const source="---\n"+fm.trim()+"\n---\n\n"+articleBody.replace(/^\s+/,"");
   const btn=$("import-btn"); btn.disabled=true; btn.textContent="Importing…";
   try {
-    const r=await fetch("/api/importer",{method:"POST",headers:{"content-type":"application/json","x-importer-password":importerPassword},body:JSON.stringify({source,idempotencyKey:currentIdempotencyKey})});
+    const r=await fetch("/api/importer",{method:"POST",headers:{"content-type":"application/json","x-importer-password":importerPassword},body:JSON.stringify({filename:slug+".md",source,idempotencyKey:currentIdempotencyKey})});
     const data=await r.json();
     if(!r.ok) throw new Error(data.error||"The import failed.");
     showStatus("import-status","Article added to Pages CMS: "+(data.path||"the Articles collection")+". "+($("draft").checked?"It was saved as a draft.":"It was imported as published content.")+" You can now open Pages CMS to review it.","success");
