@@ -21,15 +21,15 @@ function cleanTags(tags){const seen=new Set();return (Array.isArray(tags)?tags:[
 function parseScalar(v){v=v.trim(); if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'"))){try{return v.startsWith('"')?JSON.parse(v):v.slice(1,-1).replace(/''/g,"'");}catch{return v.slice(1,-1)}} if(v==='true')return true;if(v==='false')return false;if(v==='null'||v==='~')return null;return v;}
 function parseFrontmatter(raw){
   if(!raw.startsWith('---'))return{data:{},content:raw};
-  const end=raw.indexOf('\\n---',3);
+  const end=raw.indexOf('\n---',3);
   if(end<0)return{data:{},content:raw};
-  const fm=raw.slice(4,end).replace(/\\r/g,'').split('\\n');
+  const fm=raw.slice(4,end).replace(/\r/g,'').split('\n');
   const data={};
   let i=0;
   while(i<fm.length){
     const line=fm[i];
     if(!line.trim()){i++;continue;}
-    const km=line.match(/^([^:\\s][^:]*):\\s*(.*)$/);
+    const km=line.match(/^([^:\s][^:]*):\s*(.*)$/);
     if(!km){i++;continue;}
     const key=km[1].trim();
     const value=km[2].trim();
@@ -39,17 +39,17 @@ function parseFrontmatter(raw){
       const block=[];
       while(i<fm.length){
         const next=fm[i];
-        if(next.trim()&&!/^\\s/.test(next))break;
+        if(next.trim()&&!/^\s/.test(next))break;
         block.push(next);
         i++;
       }
       while(block.length&&!block[0].trim())block.shift();
       while(block.length&&!block[block.length-1].trim())block.pop();
       const nonblank=block.filter(x=>x.trim());
-      const indent=nonblank.length?Math.min(...nonblank.map(x=>(x.match(/^\\s*/)||[''])[0].length)):0;
+      const indent=nonblank.length?Math.min(...nonblank.map(x=>(x.match(/^\s*/)||[''])[0].length)):0;
       const lines=block.map(x=>x.trim()?x.slice(indent):'');
-      let text=lines.join('\\n');
-      if(style==='>')text=text.replace(/([^\\n])\\n(?!\\n)/g,'$1 ');
+      let text=lines.join('\n');
+      if(style==='>')text=text.replace(/([^\n])\n(?!\n)/g,'$1 ');
       data[key]=text.trim();
       continue;
     }
@@ -57,7 +57,7 @@ function parseFrontmatter(raw){
       const items=[];
       let j=i;
       while(j<fm.length){
-        const item=fm[j].match(/^\\s+-\\s+(.*)$/);
+        const item=fm[j].match(/^\s+-\s+(.*)$/);
         if(item){items.push(parseScalar(item[1]));j++;continue;}
         if(!fm[j].trim()){j++;continue;}
         break;
@@ -68,7 +68,7 @@ function parseFrontmatter(raw){
     }
     data[key]=parseScalar(value);
   }
-  return{data,content:raw.slice(end+4).replace(/^\\r?\\n/,'')};
+  return{data,content:raw.slice(end+4).replace(/^\r?\n/,'')};
 }
 function inlineMarkdown(s){let x=esc(s);x=x.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img src="$2" alt="$1" loading="lazy">');x=x.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');x=x.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_]+)__/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');return x;}
 function renderMarkdown(md){const lines=md.replace(/\r/g,'').split('\n');let out=[],para=[],inUl=false,inOl=false;const flush=()=>{if(para.length){out.push(`<p>${inlineMarkdown(para.join(' '))}</p>`);para=[];}};const close=()=>{if(inUl){out.push('</ul>');inUl=false}if(inOl){out.push('</ol>');inOl=false}};for(const line of lines){let m;if(/^###\s+/.test(line)){flush();close();out.push(`<h3>${inlineMarkdown(line.replace(/^###\s+/,''))}</h3>`);continue}if(/^##\s+/.test(line)){flush();close();out.push(`<h2>${inlineMarkdown(line.replace(/^##\s+/,''))}</h2>`);continue}if(/^#\s+/.test(line)){flush();close();out.push(`<h2>${inlineMarkdown(line.replace(/^#\s+/,''))}</h2>`);continue}m=line.match(/^[-*]\s+(.+)/);if(m){flush();if(inOl){out.push('</ol>');inOl=false}if(!inUl){out.push('<ul>');inUl=true}out.push(`<li>${inlineMarkdown(m[1])}</li>`);continue}m=line.match(/^\d+\.\s+(.+)/);if(m){flush();if(inUl){out.push('</ul>');inUl=false}if(!inOl){out.push('<ol>');inOl=true}out.push(`<li>${inlineMarkdown(m[1])}</li>`);continue}if(!line.trim()){flush();close();continue}para.push(line.trim())}flush();close();return out.join('\n');}
