@@ -373,7 +373,8 @@ html[data-theme="dark"] .primary-btn {
 
 
 /* REMOVE DUPLICATE HOMEPAGE SEARCH STRIP */
-.home-search {
+/* Hide only the homepage search bar */
+.discovery .home-search {
   display: none !important;
 }
 
