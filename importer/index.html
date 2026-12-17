@@ -108,8 +108,8 @@ function getList(fm,key) {
   const lines=fm.split("\n"), out=[]; let active=false;
   for(const line of lines) {
     if(!active) { if(new RegExp("^"+key+":\\s*$").test(line.trim())) active=true; continue; }
-    if(/^\\s+-\\s+/.test(line)) out.push(unquote(line.replace(/^\\s+-\\s+/,"")));
-    else if(line.trim()&&!/^\\s/.test(line)) break;
+    if(/^\s+-\s+/.test(line)) out.push(unquote(line.replace(/^\s+-\s+/,"")));
+    else if(line.trim()&&!/^\s/.test(line)) break;
   }
   return out;
 }
@@ -117,10 +117,10 @@ function quoteYaml(value) { return JSON.stringify(String(value)); }
 function setField(fm,key,value) {
   const lines=fm.split("\n"), re=new RegExp("^"+key+":");
   const index=lines.findIndex(line=>re.test(line));
-  const replacement=key+": "+quoteYaml(value);
+  const replacement=key+": "+(typeof value==="boolean"?String(value):quoteYaml(value));
   if(index<0) { lines.push(replacement); return lines.join("\n"); }
   let end=index+1;
-  while(end<lines.length && (!lines[end].trim() || /^\\s/.test(lines[end]))) end++;
+  while(end<lines.length && (!lines[end].trim() || /^\s/.test(lines[end]))) end++;
   lines.splice(index,end-index,replacement);
   return lines.join("\n");
 }
@@ -130,7 +130,7 @@ function setList(fm,key,values) {
   if(index<0) lines.push(...replacement);
   else {
     let end=index+1;
-    while(end<lines.length && (!lines[end].trim() || /^\\s/.test(lines[end]))) end++;
+    while(end<lines.length && (!lines[end].trim() || /^\s/.test(lines[end]))) end++;
     lines.splice(index,end-index,...replacement);
   }
   return lines.join("\n");
@@ -139,7 +139,7 @@ function removeField(fm,key) {
   const lines=fm.split("\n"), index=lines.findIndex(line=>new RegExp("^"+key+":").test(line));
   if(index<0)return fm;
   let end=index+1;
-  while(end<lines.length && (!lines[end].trim() || /^\\s/.test(lines[end]))) end++;
+  while(end<lines.length && (!lines[end].trim() || /^\s/.test(lines[end]))) end++;
   lines.splice(index,end-index); return lines.join("\n");
 }
 function slugify(s) { return String(s||"").toLowerCase().trim().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
@@ -185,7 +185,7 @@ function loadFile(file) {
   const reader=new FileReader();
   reader.onload=()=>{
     originalText=String(reader.result||"");
-    const match=originalText.match(/^---\\r?\n([\s\S]*?)\\r?\n---\\r?\n?([\s\S]*)$/);
+    const match=originalText.match(/^---\r?\n([\s\S]*?)\\r?\n---\\r?\n?([\s\S]*)$/);
     if(!match) { showStatus("file-status","I couldn't find YAML frontmatter. Start the file with --- then your article fields, another --- and the article body.","error"); return; }
     originalFrontmatter=match[1]; articleBody=match[2]||"";
     $("title").value=getField(originalFrontmatter,"title");
@@ -211,8 +211,8 @@ async function importArticle() {
   if(!slug) { showStatus("import-status","A valid headline is needed to create the article filename.","error"); return; }
   fm=setField(fm,"slug",slug);
   fm=setList(fm,"tags",tags);
-  fm=setField(fm,"draft",$("draft").checked?"true":"false");
-  fm=setField(fm,"supporting_story","false");
+  fm=setField(fm,"draft",$("draft").checked);
+  fm=setField(fm,"supporting_story",false);
   for(const key of ["home_image","home_image_alt","author_image"]) fm=removeField(fm,key);
   const source="---\n"+fm.trim()+"\n---\n\n"+articleBody.replace(/^\s+/,"");
   const btn=$("import-btn"); btn.disabled=true; btn.textContent="Importing…";
