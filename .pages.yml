@@ -21,7 +21,9 @@ content:
     type: collection
     path: content/articles
     format: yaml-frontmatter
-    filename: "{primary}.md"
+    filename:
+      template: "{primary}.md"
+      field: create
     create:
       label: New article
     view:
