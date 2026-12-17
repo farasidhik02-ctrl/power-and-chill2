@@ -1,4 +1,4 @@
-import { authorized, cmsRequest, json, parseTagName, repositoryId } from "../_lib/common.js";
+import { authorized, cmsRequest, json, parseTagName, repositoryId } from "../../_lib/common.js";
 
 export async function onRequestGet({ request, env }) {
   if (!authorized(request, env)) return json({ error: "Enter the importer password to continue." }, 401);
