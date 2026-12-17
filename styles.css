@@ -734,3 +734,14 @@ html[data-theme="dark"] .site-header::before {
   opacity: 0.82;
   border-color: rgba(180, 200, 220, 0.28);
 }
+
+/* Slightly reduce the gap between header and hero */
+.hero-editorial {
+  margin-top: 22px;
+}
+
+@media (max-width: 700px) {
+  .hero-editorial {
+    margin-top: 18px;
+  }
+}
