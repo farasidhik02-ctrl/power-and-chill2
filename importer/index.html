@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Importer | Power &amp; Chill</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.importer-shell{max-width:920px;margin:52px auto 90px;padding:0 22px}
+.importer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+.importer-top a{color:var(--text);text-decoration:none;font-weight:700}
+.importer-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.importer-shell h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:8px 0}
+.importer-intro{color:var(--muted);max-width:650px;line-height:1.7}
+.import-card{background:var(--panel,rgba(255,255,255,.04));border:1px solid var(--line,rgba(127,127,127,.25));border-radius:18px;padding:24px;margin-top:22px}
+.import-card h2{font-size:19px;margin:0 0 14px}
+.import-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.import-field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.import-field label,.import-label{font-size:13px;font-weight:700}
+.import-field input,.import-field select,.import-field textarea,.import-password{width:100%;border:1px solid var(--line,rgba(127,127,127,.35));background:var(--bg,transparent);color:var(--text);border-radius:10px;padding:12px;font:inherit;min-height:44px}
+.import-file{border:1.5px dashed var(--line,rgba(127,127,127,.4));border-radius:14px;padding:25px;text-align:center}
+.import-file input{max-width:100%;margin-top:12px}
+.import-btn{border:0;border-radius:999px;padding:12px 20px;background:var(--accent,#176b60);color:#fff;font-weight:750;cursor:pointer}
+.import-btn:disabled{opacity:.5;cursor:not-allowed}
+.import-secondary{background:transparent;color:var(--text);border:1px solid var(--line,rgba(127,127,127,.35))}
+.import-status{margin-top:14px;padding:12px 14px;border-radius:10px;line-height:1.5;display:none}
+.import-status.show{display:block}.import-status.error{background:rgba(190,50,50,.12);color:#d66}.import-status.success{background:rgba(40,150,100,.12);color:#29976a}
+.import-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:260px;overflow:auto;padding:10px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:10px}
+.import-tag{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px;min-width:0}.import-tag span{overflow-wrap:anywhere}
+.import-preview{white-space:pre-wrap;max-height:260px;overflow:auto;padding:14px;border-radius:10px;background:rgba(127,127,127,.08);font:13px/1.6 ui-monospace,monospace}
+.import-help{font-size:12px;color:var(--muted);line-height:1.55}
+.import-check{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:14px}
+#editor,#upload-card{display:none}
+@media(max-width:650px){.import-row{grid-template-columns:1fr}.import-tags{grid-template-columns:repeat(2,minmax(0,1fr))}.import-card{padding:18px}.importer-shell{margin-top:30px}}
+</style>
+</head>
+<body>
+<main class="importer-shell">
+  <div class="importer-top"><a href="/">POWER &amp; CHILL</a><a href="/admin/" class="import-help">Open Pages CMS ↗</a></div>
+  <div class="importer-kicker">Editorial tools</div>
+  <h1>Article importer</h1>
+  <p class="importer-intro">Upload an AI-generated Markdown article and send it straight to your Pages CMS Articles collection. Review the details, choose existing tags, and import.</p>
+
+  <section class="import-card" id="connect-card">
+    <h2>Secure connection</h2>
+    <p class="import-help">Enter the private importer password configured for this website. Your Pages CMS token stays on the server and is never shown in this page.</p>
+    <div class="import-field"><label for="password">Importer password</label><input class="import-password" id="password" type="password" autocomplete="current-password" placeholder="Enter importer password"></div>
+    <button class="import-btn" id="connect-btn">Connect</button>
+    <div class="import-status" id="connect-status"></div>
+  </section>
+
+  <section class="import-card" id="upload-card">
+    <h2>1. Upload your Markdown file</h2>
+    <div class="import-file">
+      <strong>Choose an article .md file</strong>
+      <div class="import-help">The file should contain YAML frontmatter between --- lines, followed by the article body.</div>
+      <input id="file" type="file" accept=".md,text/markdown,text/plain">
+    </div>
+    <div class="import-status" id="file-status"></div>
+  </section>
+
+  <section class="import-card" id="editor">
+    <h2>2. Check article details</h2>
+    <p class="import-help">These fields are read from your Markdown file. You can correct them here before importing. The rest of the frontmatter and article body are preserved.</p>
+    <div class="import-field"><label for="title">Headline</label><input id="title" maxlength="120"></div>
+    <div class="import-row">
+      <div class="import-field"><label for="type">Content type</label><select id="type"><option value="">Choose type</option><option>News</option><option>Insight</option><option>Explainer</option></select></div>
+      <div class="import-field"><label for="category">Category</label><select id="category"><option value="">Choose category</option><option>Cooling</option><option>Power</option><option>Grid &amp; Energy</option><option>Projects &amp; Deals</option></select></div>
+    </div>
+    <div class="import-row">
+      <div class="import-field"><label for="date">Publish date</label><input id="date" type="date"></div>
+      <div class="import-field"><label for="author">Author</label><input id="author" value="Fara Sidhik"></div>
+    </div>
+    <div class="import-field">
+      <label for="tag-search">3. Choose tags (1–5 required)</label>
+      <input id="tag-search" placeholder="Search existing tags">
+      <div class="import-help" id="tag-count">Loading tags…</div>
+      <div class="import-tags" id="tags"></div>
+    </div>
+    <label class="import-check"><input type="checkbox" id="draft" checked> Import as draft (recommended — review in Pages CMS before publishing)</label>
+    <div class="import-field"><label>Article body preview</label><div class="import-preview" id="body-preview"></div></div>
+    <button class="import-btn" id="import-btn">Import article into Pages CMS</button>
+    <div class="import-status" id="import-status"></div>
+  </section>
+</main>
+<script>
+let importerPassword = "";
+let originalText = "";
+let originalFrontmatter = "";
+let articleBody = "";
+let tagNames = [];
+
+const $ = id => document.getElementById(id);
+function showStatus(id, message, kind) {
+  const el=$(id); el.textContent=message; el.className="import-status show "+(kind||"");
+}
+function unquote(value) {
+  value=(value||"").trim();
+  if(value.startsWith('"')&&value.endsWith('"')) { try{return JSON.parse(value)}catch{} }
+  if(value.startsWith("'")&&value.endsWith("'")) return value.slice(1,-1).replace(/''/g,"'");
+  return value;
+}
+function getField(fm,key) {
+  const re=new RegExp("^"+key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+":\\s*(.*)$","m");
+  const m=fm.match(re); return m?unquote(m[1]):"";
+}
+function getList(fm,key) {
+  const lines=fm.split("\n"), out=[]; let active=false;
+  for(const line of lines) {
+    if(!active) { if(new RegExp("^"+key+":\\s*$").test(line.trim())) active=true; continue; }
+    if(/^\\s+-\\s+/.test(line)) out.push(unquote(line.replace(/^\\s+-\\s+/,"")));
+    else if(line.trim()&&!/^\\s/.test(line)) break;
+  }
+  return out;
+}
+function quoteYaml(value) { return JSON.stringify(String(value)); }
+function setField(fm,key,value) {
+  const lines=fm.split("\n"), re=new RegExp("^"+key+":");
+  const index=lines.findIndex(line=>re.test(line));
+  const replacement=key+": "+quoteYaml(value);
+  if(index<0) { lines.push(replacement); return lines.join("\n"); }
+  let end=index+1;
+  while(end<lines.length && (!lines[end].trim() || /^\\s/.test(lines[end]))) end++;
+  lines.splice(index,end-index,replacement);
+  return lines.join("\n");
+}
+function setList(fm,key,values) {
+  const lines=fm.split("\n"), index=lines.findIndex(line=>new RegExp("^"+key+":").test(line));
+  const replacement=[key+":",...values.map(v=>"  - "+quoteYaml(v))];
+  if(index<0) lines.push(...replacement);
+  else {
+    let end=index+1;
+    while(end<lines.length && (!lines[end].trim() || /^\\s/.test(lines[end]))) end++;
+    lines.splice(index,end-index,...replacement);
+  }
+  return lines.join("\n");
+}
+function removeField(fm,key) {
+  const lines=fm.split("\n"), index=lines.findIndex(line=>new RegExp("^"+key+":").test(line));
+  if(index<0)return fm;
+  let end=index+1;
+  while(end<lines.length && (!lines[end].trim() || /^\\s/.test(lines[end]))) end++;
+  lines.splice(index,end-index); return lines.join("\n");
+}
+function slugify(s) { return String(s||"").toLowerCase().trim().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+
+async function connect() {
+  importerPassword=$("password").value;
+  if(!importerPassword) { showStatus("connect-status","Enter your importer password first.","error"); return; }
+  $("connect-btn").disabled=true;
+  try {
+    const r=await fetch("/api/importer/tags",{headers:{"x-importer-password":importerPassword}});
+    const data=await r.json();
+    if(!r.ok) throw new Error(data.error||"Could not connect.");
+    tagNames=data.tags||[];
+    $("connect-card").style.display="none";
+    $("upload-card").style.display="block";
+    $("tag-count").textContent=tagNames.length+" existing tags available. Select between 1 and 5.";
+    renderTags();
+  } catch(e) { showStatus("connect-status",e.message,"error"); }
+  finally { $("connect-btn").disabled=false; }
+}
+function renderTags() {
+  const q=$("tag-search").value.toLowerCase();
+  $("tags").innerHTML="";
+  tagNames.filter(t=>t.toLowerCase().includes(q)).forEach((tag,i)=>{
+    const label=document.createElement("label"); label.className="import-tag";
+    const cb=document.createElement("input"); cb.type="checkbox"; cb.value=tag;
+    cb.checked=getList(originalFrontmatter,"tags").some(t=>t.toLowerCase()===tag.toLowerCase());
+    cb.addEventListener("change",updateTagCount);
+    const span=document.createElement("span"); span.textContent=tag;
+    label.append(cb,span); $("tags").append(label);
+  });
+  updateTagCount();
+}
+function selectedTags() { return [...$("tags").querySelectorAll("input:checked")].map(x=>x.value); }
+function updateTagCount() {
+  const n=selectedTags().length;
+  $("tag-count").textContent=n+" selected · Choose 1–5 tags.";
+}
+function loadFile(file) {
+  if(!file)return;
+  if(!file.name.toLowerCase().endsWith(".md")) { showStatus("file-status","Please choose a .md Markdown file.","error"); return; }
+  if(file.size>5*1024*1024) { showStatus("file-status","This file is larger than 5 MB.","error"); return; }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    originalText=String(reader.result||"");
+    const match=originalText.match(/^---\\r?\n([\s\S]*?)\\r?\n---\\r?\n?([\s\S]*)$/);
+    if(!match) { showStatus("file-status","I couldn't find YAML frontmatter. Start the file with --- then your article fields, another --- and the article body.","error"); return; }
+    originalFrontmatter=match[1]; articleBody=match[2]||"";
+    $("title").value=getField(originalFrontmatter,"title");
+    $("type").value=getField(originalFrontmatter,"type");
+    $("category").value=getField(originalFrontmatter,"category");
+    $("date").value=getField(originalFrontmatter,"date")||new Date().toLocaleDateString("en-CA");
+    $("author").value=getField(originalFrontmatter,"author")||"Fara Sidhik";
+    $("body-preview").textContent=articleBody.trim().slice(0,2400)+(articleBody.length>2400?"\n\n…":"");
+    $("editor").style.display="block";
+    renderTags();
+    showStatus("file-status","Loaded "+file.name+". Check the details below before importing.","success");
+  };
+  reader.readAsText(file);
+}
+async function importArticle() {
+  const title=$("title").value.trim(), type=$("type").value, category=$("category").value;
+  const date=$("date").value, author=$("author").value.trim(), tags=selectedTags();
+  if(!title||!type||!category||!date||!author) { showStatus("import-status","Please complete the headline, content type, category, date and author.","error"); return; }
+  if(tags.length<1||tags.length>5) { showStatus("import-status","Choose between 1 and 5 existing tags.","error"); return; }
+  let fm=originalFrontmatter;
+  for(const [key,value] of Object.entries({title,type,category,date,author})) fm=setField(fm,key,value);
+  const slug=slugify(getField(fm,"slug")||title);
+  if(!slug) { showStatus("import-status","A valid headline is needed to create the article filename.","error"); return; }
+  fm=setField(fm,"slug",slug);
+  fm=setList(fm,"tags",tags);
+  fm=setField(fm,"draft",$("draft").checked?"true":"false");
+  fm=setField(fm,"supporting_story","false");
+  for(const key of ["home_image","home_image_alt","author_image"]) fm=removeField(fm,key);
+  const source="---\n"+fm.trim()+"\n---\n\n"+articleBody.replace(/^\s+/,"");
+  const btn=$("import-btn"); btn.disabled=true; btn.textContent="Importing…";
+  try {
+    const r=await fetch("/api/importer",{method:"POST",headers:{"content-type":"application/json","x-importer-password":importerPassword},body:JSON.stringify({filename:slug+".md",source})});
+    const data=await r.json();
+    if(!r.ok) throw new Error(data.error||"The import failed.");
+    showStatus("import-status","Article added to Pages CMS: "+(data.path||("content/articles/"+slug+".md"))+". "+($("draft").checked?"It was saved as a draft.":"It was imported as published content.")+" You can now open Pages CMS to review it.","success");
+    btn.textContent="Imported";
+  } catch(e) { showStatus("import-status",e.message,"error"); btn.textContent="Import article into Pages CMS"; btn.disabled=false; }
+}
+$("connect-btn").addEventListener("click",connect);
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
+$("file").addEventListener("change",e=>loadFile(e.target.files[0]));
+$("tag-search").addEventListener("input",renderTags);
+$("import-btn").addEventListener("click",importArticle);
+</script>
+</body>
+</html>
