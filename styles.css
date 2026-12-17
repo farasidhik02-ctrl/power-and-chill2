@@ -712,3 +712,24 @@ html[data-theme="dark"] .primary-btn {
     padding-left: 0;
   }
 }
+
+/* Improve brand visibility in dark mode */
+html[data-theme="dark"] .site-header .wordmark .brand-copy strong {
+  color: #F4F6FA !important;
+}
+
+html[data-theme="dark"] .site-header .wordmark .brand-copy small {
+  color: #AAB8C8 !important;
+}
+
+/* Make advertising message easier to read */
+.site-header::before {
+  color: #66758A;
+  opacity: 0.78;
+}
+
+html[data-theme="dark"] .site-header::before {
+  color: #B7C5D6;
+  opacity: 0.82;
+  border-color: rgba(180, 200, 220, 0.28);
+}
