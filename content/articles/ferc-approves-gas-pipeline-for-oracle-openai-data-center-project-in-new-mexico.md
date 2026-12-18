@@ -1,28 +1,36 @@
 ---
-title: "FERC approves gas pipeline for Oracle-OpenAI data center project in New Mexico"
-type: "News"
-category: "Projects & Deals"
-author: "Fara Sidhik"
-date: "2026-12-18"
-time: "09:30"
+title: FERC approves gas pipeline for Oracle-OpenAI data center project in New Mexico
+slug: ferc-approves-gas-pipeline-for-oracle-openai-data-center-project-in-new-mexico
+type: News
+category: Projects & Deals
+secondary_category: Grid & Energy
+author: Fara Sidhik
 tags:
-  - "AI Data Centers"
-  - "Energy Policy"
-  - "Regulation"
-  - "OpenAI"
-  - "Oracle"
+  - AI Data Centers
+  - Regulation
+  - OpenAI
+  - Oracle
+  - North America
+date: 2026-12-18
+time: 09:30
 featured_home: false
+supporting_story: false
 top_story: false
 draft: true
-key_point_1: "FERC has approved Energy Transfer’s 17.8-mile Green Chile natural gas pipeline project in New Mexico."
-key_point_2: "The pipeline is intended to serve Oracle’s Project Jupiter data center, which is being developed for OpenAI, as well as two other projects."
-key_point_3: "A separate air-quality permit for the data center’s Bloom Energy fuel cell plant remains under review by New Mexico regulators."
-seo_title: "FERC approves New Mexico gas pipeline for AI data center"
-meta_description: "FERC approves Energy Transfer’s Green Chile gas pipeline in New Mexico, advancing power infrastructure for Oracle and OpenAI’s Project Jupiter."
-slug: "ferc-approves-gas-pipeline-for-oracle-openai-data-center-project-in-new-mexico"
-supporting_story: false
+key_point_1: >-
+  FERC has approved Energy Transfer’s 17.8-mile Green Chile natural gas pipeline
+  project in New Mexico.
+key_point_2: >-
+  The pipeline is intended to serve Oracle’s Project Jupiter data center, which
+  is being developed for OpenAI, as well as two other projects.
+key_point_3: >-
+  A separate air-quality permit for the data center’s Bloom Energy fuel cell
+  plant remains under review by New Mexico regulators.
+seo_title: FERC approves New Mexico gas pipeline for AI data center
+meta_description: >-
+  FERC approves Energy Transfer’s Green Chile gas pipeline in New Mexico,
+  advancing power infrastructure for Oracle and OpenAI’s Project Jupiter.
 ---
-
 The US Federal Energy Regulatory Commission (FERC) has approved a natural gas pipeline in southeastern New Mexico that will serve Oracle’s Project Jupiter data center, which is being developed for OpenAI. The decision advances a key part of the project’s energy infrastructure, although a separate air-quality permit for its planned fuel cell power plant remains outstanding.
 
 ### The details
