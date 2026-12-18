@@ -16,7 +16,7 @@ time: 09:30
 featured_home: false
 supporting_story: false
 top_story: false
-draft: true
+draft: false
 key_point_1: >-
   FERC has approved Energy Transfer’s 17.8-mile Green Chile natural gas pipeline
   project in New Mexico.
