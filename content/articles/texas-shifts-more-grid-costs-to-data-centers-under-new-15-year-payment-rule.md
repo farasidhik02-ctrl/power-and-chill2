@@ -15,7 +15,7 @@ time: 15:17
 featured_home: false
 supporting_story: false
 top_story: false
-draft: true
+draft: false
 key_point_1: >-
   Texas regulators approved a 15-year minimum transmission payment requirement
   for large loads of 75 MW or more.
