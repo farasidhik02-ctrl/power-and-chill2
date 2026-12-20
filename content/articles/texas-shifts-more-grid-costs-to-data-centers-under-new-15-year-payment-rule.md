@@ -1,28 +1,38 @@
 ---
-title: "Texas shifts more grid costs to data centers under new 15-year payment rule"
-type: "News"
-category: "Grid & Energy"
-author: "Fara Sidhik"
-date: "2026-12-20"
-time: "15:17"
+title: Texas shifts more grid costs to data centers under new 15-year payment rule
+slug: texas-shifts-more-grid-costs-to-data-centers-under-new-15-year-payment-rule
+type: News
+category: Grid & Energy
+author: Fara Sidhik
 tags:
-  - "Grid Connection"
-  - "Interconnection"
-  - "AI Data Centers"
-  - "Energy Policy"
-  - "Regulation"
+  - Grid Connection
+  - AI Data Centers
+  - Energy Policy
+  - Regulation
+  - North America
+date: 2026-12-20
+time: 15:17
 featured_home: false
+supporting_story: false
 top_story: false
 draft: true
-key_point_1: "Texas regulators approved a 15-year minimum transmission payment requirement for large loads of 75 MW or more."
-key_point_2: "Covered customers must make monthly payments based on at least 85% of contracted peak demand, even if their facilities use less power or are not yet operating."
-key_point_3: "The rule replaces ERCOT's summer-focused 4CP transmission cost method with a year-round 12CP approach, while raising questions about incentives for demand flexibility."
-seo_title: "Texas sets 15-year grid payment rule for data centers"
-meta_description: "Texas regulators approved 15-year minimum transmission payments for large loads, shifting more grid expansion costs to data centers and other major users."
-slug: "texas-shifts-more-grid-costs-to-data-centers-under-new-15-year-payment-rule"
-supporting_story: false
+key_point_1: >-
+  Texas regulators approved a 15-year minimum transmission payment requirement
+  for large loads of 75 MW or more.
+key_point_2: >-
+  Covered customers must make monthly payments based on at least 85% of
+  contracted peak demand, even if their facilities use less power or are not yet
+  operating.
+key_point_3: >-
+  The rule replaces ERCOT's summer-focused 4CP transmission cost method with a
+  year-round 12CP approach, while raising questions about incentives for demand
+  flexibility.
+seo_title: Texas sets 15-year grid payment rule for data centers
+meta_description: >-
+  Texas regulators approved 15-year minimum transmission payments for large
+  loads, shifting more grid expansion costs to data centers and other major
+  users.
 ---
-
 Texas regulators have approved new rules that shift more of the cost of expanding the state’s electricity transmission system to large power users, including data centers. The changes include a 15-year minimum payment requirement for loads of 75 MW or more and a year-round method for allocating transmission costs, as the state prepares for substantial growth in electricity demand.
 
 ### The details
@@ -40,7 +50,7 @@ The new framework is intended to reduce the risk that residential and other elec
 
 The shift from 4CP to 12CP changes the way large users’ transmission costs are calculated. Instead of focusing on four summer peaks, the method takes account of system peaks throughout the year. This may change the economics of when large facilities reduce or shift their electricity use.
 
-However, cost allocation does not by itself resolve the physical constraints involved in connecting new projects. Rob Thornton of the International District Energy Association told T&D World that the rules address who pays for infrastructure, but not how much infrastructure needs to be built. He also argued that the framework should reward facilities that reduce their contracted peak through flexible design.
+However, cost allocation does not by itself resolve the physical constraints involved in connecting new projects. Rob Thornton of the International District Energy Association told T&amp;D World that the rules address who pays for infrastructure, but not how much infrastructure needs to be built. He also argued that the framework should reward facilities that reduce their contracted peak through flexible design.
 
 Behind-the-meter (BTM) systems could help data centers shift electricity demand away from high-load periods. Thornton cited chilled-water and ice thermal storage as established ways to produce cooling overnight and use it during the following afternoon. He also pointed to district cooling networks and recovered heat used to drive absorption chillers as potential ways to improve flexibility.
 
@@ -51,5 +61,3 @@ ERCOT has pushed completion of interconnection studies for large loads of 75 MW 
 The PUCT also reviewed a draft report under Project No. 58847 that recommends requiring facilities with computational loads of 25 MW or more to obtain PUCT certification before connecting to the ERCOT grid, if at least half of their power is used by servers, storage and networking equipment. The proposal could be considered as Texas lawmakers return early next year.
 
 The impact of the new transmission rules will depend on implementation and on whether the framework encourages large users to invest in demand flexibility alongside paying for the infrastructure they require.
-
-Source: T&D World and NBC 5 Dallas-Fort Worth.
